@@ -1,0 +1,1 @@
+# teks-pidato-Kelbar

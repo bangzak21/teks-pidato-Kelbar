@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MPI Teks Pidato Kelas 9 - SMPN 1 Kelumpang Barat</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome untuk Ikon Edukasi -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Poppins"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#0284c7',
+              darkBlue: '#0369a1',
+              emerald: '#059669',
+              amber: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Kustomisasi Gaya untuk Papan Interaktif Digital (PID) */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    input, textarea {
+      user-select: text;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 50%, #fffbeb 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .pid-btn {
+      transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.12);
+    }
+    .pid-btn:active {
+      transform: translateY(3px) scale(0.98);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.12);
+    }
+    .nav-pill.active {
+      background: linear-gradient(135deg, #0284c7, #059669);
+      color: white;
+      box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.45);
+      transform: translateY(-2px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.08);
+    }
+    .animate-pop {
+      animation: popIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-anim {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+    /* Custom scrollbar ramah sentuh */
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    /* Gaya cetak untuk sertifikat refleksi */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-certificate, #printable-certificate * {
+        visibility: visible;
+      }
+      #printable-certificate {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 3px solid #0284c7 !important;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+  <!-- TOAST / MESSAGE BOX (Pengganti alert()) -->
+  <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-3 pointer-events-none max-w-md w-full px-4"></div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. HALAMAN LOGIN SISWA                                                -->
+  <!-- ===================================================================== -->
+  <section id="login-screen" class="min-h-screen flex items-center justify-center p-4 sm:p-6 md:p-10">
+    <div class="glass-card rounded-3xl max-w-4xl w-full overflow-hidden grid grid-cols-1 lg:grid-cols-12 animate-pop">
+      
+      <!-- Panel Kiri: Ilustrasi & Branding Sekolah -->
+      <div class="lg:col-span-5 bg-gradient-to-br from-sky-600 via-teal-600 to-emerald-600 text-white p-8 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute -top-12 -left-12 w-40 h-40 bg-white/10 rounded-full blur-xl"></div>
+        <div class="absolute -bottom-16 -right-12 w-52 h-52 bg-amber-300/20 rounded-full blur-xl"></div>
+
+        <div class="relative z-10">
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold tracking-wide mb-4">
+            <i class="fa-solid fa-school"></i>
+            <span>SMP NEGERI 1 KELUMPANG BARAT</span>
+          </div>
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold leading-tight mb-2">
+            Media Pembelajaran Interaktif
+          </h1>
+          <p class="text-sky-100 text-sm sm:text-base font-medium">
+            Bahasa Indonesia • Kelas IX Semester 1
+          </p>
+        </div>
+
+        <!-- Ilustrasi SVG Orator / Pidato -->
+        <div class="my-6 flex justify-center relative z-10 float-anim">
+          <svg viewBox="0 0 260 210" class="w-56 h-44 drop-shadow-lg" xmlns="http://www.w3.org/2000/svg">
+            <!-- Latar Lingkaran -->
+            <circle cx="130" cy="105" r="88" fill="#ffffff" fill-opacity="0.14"/>
+            <circle cx="130" cy="105" r="68" fill="#ffffff" fill-opacity="0.18"/>
+            <!-- Gelombang Suara -->
+            <path d="M182 68 Q198 85 182 102" stroke="#fde047" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <path d="M194 58 Q216 85 194 112" stroke="#fde047" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Sosok Pembicara -->
+            <circle cx="130" cy="64" r="24" fill="#fed7aa"/>
+            <!-- Rambut / Peci / Hijab Rapi -->
+            <path d="M106 62 C106 42, 154 42, 154 62 C154 52, 106 52, 106 62 Z" fill="#1e293b"/>
+            <!-- Mata & Senyum -->
+            <circle cx="122" cy="64" r="2.5" fill="#1e293b"/>
+            <circle cx="138" cy="64" r="2.5" fill="#1e293b"/>
+            <path d="M123 73 Q130 79 137 73" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <!-- Seragam Sekolah -->
+            <path d="M92 128 C92 98, 168 98, 168 128 Z" fill="#ffffff"/>
+            <polygon points="130,96 123,115 130,124 137,115" fill="#0284c7"/>
+            <!-- Podium Pidato -->
+            <path d="M78 124 L182 124 L172 192 L88 192 Z" fill="#f59e0b"/>
+            <rect x="72" y="118" width="116" height="10" rx="5" fill="#fbbf24"/>
+            <rect x="98" y="140" width="64" height="36" rx="6" fill="#ffffff" fill-opacity="0.25"/>
+            <!-- Mikrofon -->
+            <path d="M156 118 L156 92 L146 84" stroke="#334155" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <ellipse cx="143" cy="82" rx="7" ry="5" transform="rotate(-30 143 82)" fill="#1e293b"/>
+          </svg>
+        </div>
+
+        <div class="relative z-10 bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 text-xs sm:text-sm">
+          <p class="font-semibold text-amber-200"><i class="fa-solid fa-chalkboard-user mr-1.5"></i> Guru Pengampu:</p>
+          <p class="font-bold text-white text-base">Muzakkir Munzir</p>
+          <p class="text-sky-100 text-xs">Dioptimalkan untuk Papan Interaktif Digital (PID)</p>
+        </div>
+      </div>
+
+      <!-- Panel Kanan: Form Login Siswa -->
+      <div class="lg:col-span-7 p-7 sm:p-10 flex flex-col justify-center bg-white">
+        <div class="mb-6">
+          <span class="inline-block px-3 py-1 rounded-lg bg-sky-100 text-sky-700 font-bold text-xs uppercase tracking-wider mb-2">
+            Gerbang Masuk Kelas
+          </span>
+          <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+            Materi: Teks Pidato
+          </h2>
+          <p class="text-slate-500 text-sm sm:text-base mt-1">
+            Silakan masukkan identitas lengkapmu sebelum memulai pembelajaran interaktif.
+          </p>
+        </div>
+
+        <form id="login-form" class="space-y-5">
+          <div>
+            <label for="student-name" class="block text-sm font-bold text-slate-700 mb-2">
+              <i class="fa-solid fa-user-graduate text-sky-600 mr-1.5"></i> Nama Lengkap Siswa
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              placeholder="Contoh: Ahmad Fauzan"
+              autocomplete="off"
+              class="w-full px-4 py-4 text-base sm:text-lg rounded-2xl border-2 border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-500/15 outline-none transition font-semibold text-slate-800 bg-slate-50 focus:bg-white"
+            />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="student-absen" class="block text-sm font-bold text-slate-700 mb-2">
+                <i class="fa-solid fa-list-ol text-emerald-600 mr-1.5"></i> Nomor Absen
+              </label>
+              <input
+                type="number"
+                id="student-absen"
+                min="1"
+                max="60"
+                placeholder="Contoh: 12"
+                class="w-full px-4 py-4 text-base sm:text-lg rounded-2xl border-2 border-slate-200 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/15 outline-none transition font-semibold text-slate-800 bg-slate-50 focus:bg-white"
+              />
+            </div>
+            <div>
+              <label for="student-class" class="block text-sm font-bold text-slate-700 mb-2">
+                <i class="fa-solid fa-users-rectangle text-amber-600 mr-1.5"></i> Rombel Kelas
+              </label>
+              <select
+                id="student-class"
+                class="w-full px-4 py-4 text-base sm:text-lg rounded-2xl border-2 border-slate-200 focus:border-amber-500 focus:ring-4 focus:ring-amber-500/15 outline-none transition font-semibold text-slate-800 bg-slate-50 focus:bg-white"
+              >
+                <option value="IX A">Kelas IX A</option>
+                <option value="IX B">Kelas IX B</option>
+                <option value="IX C">Kelas IX C</option>
+                <option value="IX D">Kelas IX D</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="pid-btn w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sky-600 via-teal-600 to-emerald-600 hover:from-sky-500 hover:to-emerald-500 text-white font-display font-bold text-lg sm:text-xl flex items-center justify-center gap-3 cursor-pointer"
+            >
+              <span>Mulai Belajar Sekarang</span>
+              <i class="fa-solid fa-arrow-right-to-bracket"></i>
+            </button>
+          </div>
+        </form>
+
+        <div class="mt-6 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+          <span><i class="fa-solid fa-display text-sky-600 mr-1"></i> Mode Layar Sentuh & PID Siap</span>
+          <span><i class="fa-solid fa-gamepad text-emerald-600 mr-1"></i> Game 1P & 2P Split-Screen</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. DASHBOARD UTAMA MPI (SETELAH LOGIN)                                -->
+  <!-- ===================================================================== -->
+  <div id="main-app" class="hidden min-h-screen flex flex-col">
+
+    <!-- TOP HEADER BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-2 border-slate-200/80 shadow-sm">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Logo & Judul MPI -->
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-sky-600 to-emerald-600 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md">
+            <i class="fa-solid fa-microphone-lines"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-xl text-slate-900 leading-none">
+                MPI Teks Pidato
+              </span>
+              <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">
+                Kelas 9 • Sem. 1
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 font-medium mt-0.5">
+              SMP Negeri 1 Kelumpang Barat
+            </p>
+          </div>
+        </div>
+
+        <!-- Info Siswa Aktif & Tombol Ganti Siswa -->
+        <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+          <div class="flex items-center gap-2.5 bg-sky-50 border border-sky-200 px-3.5 py-2 rounded-2xl">
+            <div class="w-9 h-9 rounded-xl bg-sky-600 text-white font-display font-bold flex items-center justify-center text-sm">
+              #<span id="header-absen">01</span>
+            </div>
+            <div class="leading-tight">
+              <p id="header-name" class="font-bold text-slate-900 text-xs sm:text-sm max-w-[140px] sm:max-w-[220px] truncate">
+                Nama Siswa
+              </p>
+              <p id="header-class" class="text-[11px] font-semibold text-sky-700">
+                Kelas IX A
+              </p>
+            </div>
+          </div>
+
+          <button
+            onclick="logoutStudent()"
+            title="Ganti Siswa / Keluar"
+            class="pid-btn px-3.5 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer"
+          >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span class="hidden md:inline">Ganti Siswa</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- MENU NAVIGASI UTAMA (RAMAH PID / TOUCHSCREEN BESAR) -->
+      <nav class="bg-slate-50/90 border-t border-slate-200/70 px-3 sm:px-6 py-2.5 overflow-x-auto">
+        <div class="max-w-7xl mx-auto flex items-center justify-start md:justify-center gap-2 sm:gap-3 min-w-max">
+          <button onclick="switchTab('identitas')" id="nav-identitas" class="nav-pill active px-4 sm:px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            <i class="fa-solid fa-id-card-clip text-lg"></i>
+            <span>1. Identitas</span>
+          </button>
+
+          <button onclick="switchTab('materi')" id="nav-materi" class="nav-pill px-4 sm:px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            <i class="fa-solid fa-book-open-reader text-lg"></i>
+            <span>2. Materi Pidato</span>
+          </button>
+
+          <button onclick="switchTab('game')" id="nav-game" class="nav-pill px-4 sm:px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            <i class="fa-solid fa-gamepad text-lg"></i>
+            <span>3. Game Edukasi (1P/2P)</span>
+          </button>
+
+          <button onclick="switchTab('latihan')" id="nav-latihan" class="nav-pill px-4 sm:px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            <i class="fa-solid fa-pen-to-square text-lg"></i>
+            <span>4. Soal Latihan</span>
+          </button>
+
+          <button onclick="switchTab('refleksi')" id="nav-refleksi" class="nav-pill px-4 sm:px-6 py-3 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center gap-2.5 bg-white text-slate-700 border border-slate-200 cursor-pointer transition">
+            <i class="fa-solid fa-heart-circle-check text-lg"></i>
+            <span>5. Refleksi</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+      <!-- ================================================================= -->
+      <!-- TAB 1: IDENTITAS PENGEMBANG & TUJUAN PEMBELAJARAN                 -->
+      <!-- ================================================================= -->
+      <section id="tab-identitas" class="tab-content animate-pop space-y-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            
+            <!-- Kartu Profil Guru -->
+            <div class="lg:col-span-5 bg-gradient-to-br from-sky-600 via-blue-700 to-emerald-600 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+              <div class="absolute -right-8 -bottom-8 w-36 h-36 bg-white/10 rounded-full"></div>
+              <div class="flex flex-col items-center text-center relative z-10">
+                <!-- Avatar Ilustrasi Guru SVG -->
+                <div class="w-28 h-28 rounded-full bg-white p-1.5 shadow-lg mb-4">
+                  <svg viewBox="0 0 120 120" class="w-full h-full rounded-full bg-sky-100" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="60" fill="#e0f2fe"/>
+                    <circle cx="60" cy="46" r="20" fill="#fed7aa"/>
+                    <!-- Peci Nasional -->
+                    <path d="M40 38 C40 24, 80 24, 80 38 Z" fill="#0f172a"/>
+                    <!-- Kacamata & Senyum -->
+                    <rect x="46" y="42" width="11" height="8" rx="2" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <rect x="63" y="42" width="11" height="8" rx="2" fill="none" stroke="#1e293b" stroke-width="2"/>
+                    <line x1="57" y1="46" x2="63" y2="46" stroke="#1e293b" stroke-width="2"/>
+                    <path d="M53 56 Q60 62 67 56" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                    <!-- Jas Guru -->
+                    <path d="M24 115 C24 82, 96 82, 96 115 Z" fill="#0369a1"/>
+                    <polygon points="60,76 52,98 60,112 68,98" fill="#ffffff"/>
+                    <polygon points="60,82 57,96 60,104 63,96" fill="#f59e0b"/>
+                  </svg>
+                </div>
+
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-slate-900 font-extrabold text-xs uppercase tracking-wider mb-2">
+                  Pengampu & Pengembang MPI
+                </span>
+                <h2 class="font-display text-2xl sm:text-3xl font-extrabold">
+                  Muzakkir Munzir
+                </h2>
+                <p class="text-sky-100 font-semibold text-base mt-1">
+                  Guru Mata Pelajaran Bahasa Indonesia
+                </p>
+                <div class="mt-4 pt-4 border-t border-white/20 w-full text-sm space-y-1.5">
+                  <p><i class="fa-solid fa-building-columns mr-2 text-amber-300"></i> SMP Negeri 1 Kelumpang Barat</p>
+                  <p><i class="fa-solid fa-book-bookmark mr-2 text-amber-300"></i> Kelas IX (Sembilan) • Semester 1</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Informasi Modul & Capaian Pembelajaran -->
+            <div class="lg:col-span-7 space-y-5">
+              <div>
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-2">
+                  <i class="fa-solid fa-bullseye"></i> Identitas Pembelajaran
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                  Menyampaikan Gagasan Melalui Teks Pidato Persuasif
+                </h3>
+                <p class="text-slate-600 mt-2 leading-relaxed text-sm sm:text-base">
+                  Media Pembelajaran Interaktif (MPI) ini dirancang untuk membantu peserta didik kelas IX memahami struktur, ciri kebahasaan, serta metode berpidato secara menyenangkan melalui eksplorasi materi visual dan permainan edukatif interaktif.
+                </p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-200">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-sky-600 text-white flex items-center justify-center font-bold">
+                      <i class="fa-solid fa-sitemap"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900">Tujuan 1: Struktur</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600">
+                    Menelaah struktur teks pidato (Pembukaan, Isi, dan Penutup) secara runtut dan logis.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
+                      <i class="fa-solid fa-spell-check"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900">Tujuan 2: Kebahasaan</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600">
+                    Mengidentifikasi kalimat persuasif, kosakata emotif, konjungsi, dan kata benda abstrak.
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-amber-600 text-white flex items-center justify-center font-bold">
+                      <i class="fa-solid fa-microphone"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900">Tujuan 3: Metode</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600">
+                    Membedakan 4 metode berpidato (Impromptu, Memoriter, Naskah, dan Ekstemporan).
+                  </p>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-purple-50 border border-purple-200">
+                  <div class="flex items-center gap-3 mb-2">
+                    <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center font-bold">
+                      <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-slate-900">Tujuan 4: Evaluasi</h4>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-600">
+                    Mengukur pemahaman melalui game interaktif 1P/2P, 15 soal latihan, dan refleksi diri.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pt-2 flex flex-wrap gap-3">
+                <button onclick="switchTab('materi')" class="pid-btn px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-500 text-white font-display font-bold text-base flex items-center gap-2 cursor-pointer">
+                  <span>Lanjut ke Materi Pidato</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button onclick="switchTab('game')" class="pid-btn px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-base flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-gamepad"></i>
+                  <span>Langsung Main Game</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 2: MATERI INTERAKTIF TEKS PIDATO                              -->
+      <!-- ================================================================= -->
+      <section id="tab-materi" class="tab-content hidden animate-pop space-y-6">
+        
+        <!-- Sub-Navigasi Topik Materi -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">
+                <i class="fa-solid fa-book-open text-sky-600 mr-2"></i>Peta Materi Teks Pidato Kelas 9
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-500">Sentuh kartu topik di bawah untuk mempelajari detail dan contoh ilustrasinya.</p>
+            </div>
+            <button onclick="speakCurrentMaterial()" class="pid-btn px-4 py-2.5 rounded-2xl bg-amber-500 hover:bg-amber-400 text-white font-bold text-xs sm:text-sm flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-volume-high"></i>
+              <span>Bacakan Ringkasan Suara</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+            <button onclick="selectTopic(0)" id="topic-btn-0" class="topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-sky-600 bg-sky-600 text-white cursor-pointer">
+              <div class="text-2xl mb-1"><i class="fa-solid fa-lightbulb"></i></div>
+              <div class="font-display font-bold text-sm sm:text-base">1. Pengertian & Tujuan</div>
+              <div class="text-xs opacity-85">Konsep dasar pidato persuasif</div>
+            </button>
+
+            <button onclick="selectTopic(1)" id="topic-btn-1" class="topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-slate-200 bg-white text-slate-800 hover:border-emerald-400 cursor-pointer">
+              <div class="text-2xl mb-1 text-emerald-600"><i class="fa-solid fa-layer-group"></i></div>
+              <div class="font-display font-bold text-sm sm:text-base">2. Struktur Teks Pidato</div>
+              <div class="text-xs text-slate-500">Pembukaan, Isi, dan Penutup</div>
+            </button>
+
+            <button onclick="selectTopic(2)" id="topic-btn-2" class="topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-slate-200 bg-white text-slate-800 hover:border-amber-400 cursor-pointer">
+              <div class="text-2xl mb-1 text-amber-600"><i class="fa-solid fa-language"></i></div>
+              <div class="font-display font-bold text-sm sm:text-base">3. Kaidah Kebahasaan</div>
+              <div class="text-xs text-slate-500">Persuasif, emotif, konjungsi</div>
+            </button>
+
+            <button onclick="selectTopic(3)" id="topic-btn-3" class="topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-slate-200 bg-white text-slate-800 hover:border-purple-400 cursor-pointer">
+              <div class="text-2xl mb-1 text-purple-600"><i class="fa-solid fa-users-viewfinder"></i></div>
+              <div class="font-display font-bold text-sm sm:text-base">4. Metode Berpidato</div>
+              <div class="text-xs text-slate-500">4 cara penyampaian pidato</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Kontainer Isi Topik Materi Dinamis -->
+        <div id="material-display" class="glass-card rounded-3xl p-6 sm:p-8">
+          <!-- Diisi otomatis oleh JavaScript -->
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 3: GAME EDUKASI (1 PLAYER & 2 PLAYER SPLIT-SCREEN PID)        -->
+      <!-- ================================================================= -->
+      <section id="tab-game" class="tab-content hidden animate-pop space-y-6">
+        
+        <!-- Header & Pengaturan Mode Pemain (1P vs 2P PID) -->
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase tracking-wider mb-1">
+                Arena Bermain Sambil Belajar
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Game Edukasi Teks Pidato
+              </h2>
+              <p class="text-slate-500 text-xs sm:text-sm">
+                Pilih mode <strong>1 Pemain</strong> atau <strong>2 Pemain (Duel Layar PID Kiri vs Kanan)</strong>!
+              </p>
+            </div>
+
+            <!-- Sakelar Mode 1 Player / 2 Player -->
+            <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-2 rounded-2xl border border-slate-200">
+              <button onclick="setPlayerMode(1)" id="btn-mode-1p" class="pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-sky-600 text-white flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-user"></i>
+                <span>1 Pemain (Solo)</span>
+              </button>
+              <button onclick="setPlayerMode(2)" id="btn-mode-2p" class="pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-white text-slate-700 flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-users"></i>
+                <span>2 Pemain (Duel Layar PID)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Input Nama Pemain 2 jika Mode 2P aktif -->
+          <div id="p2-name-bar" class="hidden mt-4 pt-4 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-3 animate-pop">
+            <div class="flex items-center gap-3 bg-sky-50 border border-sky-200 px-4 py-2.5 rounded-2xl">
+              <span class="px-2.5 py-1 rounded-lg bg-sky-600 text-white font-bold text-xs">PEMAIN 1 (KIRI)</span>
+              <span id="p1-display-label" class="font-bold text-sky-900 truncate">Siswa 1</span>
+            </div>
+            <div class="flex items-center gap-2 bg-amber-50 border border-amber-200 px-4 py-2 rounded-2xl">
+              <span class="px-2.5 py-1 rounded-lg bg-amber-600 text-white font-bold text-xs shrink-0">PEMAIN 2 (KANAN)</span>
+              <input type="text" id="p2-name-input" value="Teman Sebangku" placeholder="Nama Pemain 2..." class="w-full bg-white px-3 py-1.5 rounded-xl border border-amber-300 font-bold text-sm text-slate-800 outline-none" />
+            </div>
+          </div>
+
+          <!-- Pilihan 3 Mini-Game -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-5">
+            <button onclick="selectMiniGame('quiz')" id="game-card-quiz" class="game-selector pid-btn p-4 rounded-2xl border-2 border-sky-600 bg-sky-50 text-left flex items-center gap-4 cursor-pointer">
+              <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">1. Adu Cepat Kuis</h3>
+                <p class="text-xs text-slate-600">Rebutan jawab cepat seputar struktur & kebahasaan pidato.</p>
+              </div>
+            </button>
+
+            <button onclick="selectMiniGame('picture')" id="game-card-picture" class="game-selector pid-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-left flex items-center gap-4 cursor-pointer">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-images"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">2. Tebak Gambar</h3>
+                <p class="text-xs text-slate-600">Analisis ilustrasi situasi metode & elemen berpidato.</p>
+              </div>
+            </button>
+
+            <button onclick="selectMiniGame('puzzle')" id="game-card-puzzle" class="game-selector pid-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-left flex items-center gap-4 cursor-pointer">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center text-2xl shrink-0">
+                <i class="fa-solid fa-puzzle-piece"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-extrabold text-slate-900 text-base sm:text-lg">3. Susun Puzzle Teks</h3>
+                <p class="text-xs text-slate-600">Urutkan potongan paragraf pidato menjadi naskah utuh.</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- ARENA PERMAINAN UTAMA -->
+        <div id="game-arena" class="glass-card rounded-3xl p-5 sm:p-8 min-h-[420px]">
+          <!-- Konten Game dirender dinamis oleh JavaScript -->
+        </div>
+
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 4: SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)          -->
+      <!-- ================================================================= -->
+      <section id="tab-latihan" class="tab-content hidden animate-pop space-y-6">
+        
+        <div class="glass-card rounded-3xl p-6 sm:p-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-200">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase tracking-wider mb-1">
+                Evaluasi Pemahaman Siswa
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Soal Latihan Teks Pidato Kelas 9
+              </h2>
+              <p class="text-slate-600 text-sm mt-1">
+                Kerjakan <strong>10 Soal Pilihan Ganda</strong> dan <strong>5 Soal Isian Singkat</strong> di bawah ini dengan teliti.
+              </p>
+            </div>
+            <div class="bg-sky-50 border border-sky-200 px-4 py-3 rounded-2xl text-sm">
+              <p class="font-bold text-sky-900"><i class="fa-solid fa-circle-info mr-1.5"></i> Bobot Penilaian:</p>
+              <p class="text-xs text-sky-700">10 PG (60 poin) + 5 Isian (40 poin) = <strong>100 Poin</strong></p>
+            </div>
+          </div>
+
+          <!-- Kotak Hasil Skor (Muncul setelah Submit) -->
+          <div id="quiz-result-box" class="hidden my-6 p-6 rounded-3xl bg-gradient-to-r from-sky-600 to-emerald-600 text-white shadow-xl animate-pop">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider">Hasil Evaluasi Belajar</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold mt-2" id="result-student-info">Nama Siswa (Absen)</h3>
+                <p id="result-feedback-text" class="text-sky-100 text-sm sm:text-base mt-1">Keterangan hasil belajar...</p>
+                <div class="flex flex-wrap gap-3 mt-4 text-xs sm:text-sm font-bold">
+                  <span class="bg-white/15 px-3 py-1.5 rounded-xl" id="result-pg-detail">PG: 0/10</span>
+                  <span class="bg-white/15 px-3 py-1.5 rounded-xl" id="result-isian-detail">Isian: 0/5</span>
+                </div>
+              </div>
+              <div class="bg-white text-slate-900 rounded-3xl px-8 py-5 text-center shadow-lg shrink-0">
+                <div class="text-xs font-extrabold text-slate-400 uppercase">Nilai Akhir</div>
+                <div id="result-total-score" class="font-display text-5xl font-black text-emerald-600">0</div>
+                <div id="result-predicate" class="text-xs font-bold text-sky-700 mt-1">Predikat</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bagian A: 10 Soal Pilihan Ganda -->
+          <div class="mt-6">
+            <h3 class="font-display text-xl font-extrabold text-sky-800 bg-sky-50 border-l-4 border-sky-600 px-4 py-3 rounded-r-2xl mb-5">
+              Bagian A. Pilihan Ganda (10 Soal)
+            </h3>
+            <div id="pg-questions-container" class="space-y-6">
+              <!-- Dirender oleh JS -->
+            </div>
+          </div>
+
+          <!-- Bagian B: 5 Soal Isian Singkat -->
+          <div class="mt-10">
+            <h3 class="font-display text-xl font-extrabold text-emerald-800 bg-emerald-50 border-l-4 border-emerald-600 px-4 py-3 rounded-r-2xl mb-5">
+              Bagian B. Isian Singkat (5 Soal)
+            </h3>
+            <div id="isian-questions-container" class="space-y-5">
+              <!-- Dirender oleh JS -->
+            </div>
+          </div>
+
+          <!-- Tombol Aksi Evaluasi -->
+          <div class="mt-8 pt-6 border-t border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <button onclick="resetPracticeQuiz()" class="pid-btn px-6 py-4 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-display font-bold text-base flex items-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-rotate-left"></i>
+              <span>Ulangi Latihan</span>
+            </button>
+
+            <button onclick="submitPracticeQuiz()" class="pid-btn px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-display font-bold text-lg flex items-center gap-3 cursor-pointer">
+              <i class="fa-solid fa-check-double"></i>
+              <span>Kumpulkan & Cek Nilai</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================= -->
+      <!-- TAB 5: REFLEKSI PEMBELAJARAN                                      -->
+      <!-- ================================================================= -->
+      <section id="tab-refleksi" class="tab-content hidden animate-pop space-y-6">
+        <div class="glass-card rounded-3xl p-6 sm:p-10">
+          <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-8">
+              <span class="inline-block px-3.5 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs uppercase tracking-wider mb-2">
+                Perenungan & Umpan Balik Belajar
+              </span>
+              <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+                Refleksi Pembelajaran Teks Pidato
+              </h2>
+              <p class="text-slate-600 text-sm sm:text-base mt-1">
+                Ungkapkan perasaan dan pemahamanmu setelah mempelajari materi Teks Pidato bersama Pak Muzakkir Munzir.
+              </p>
+            </div>
+
+            <form id="reflection-form" class="space-y-6">
+              <!-- 1. Pilihan Emosi / Pemahaman -->
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <label class="block font-display font-bold text-slate-800 text-base sm:text-lg mb-3">
+                  1. Bagaimana perasaan dan tingkat pemahamanmu setelah belajar Teks Pidato hari ini?
+                </label>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="mood-selector">
+                  <button type="button" onclick="selectMood('Sangat Paham & Antusias 🤩')" class="mood-btn pid-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-emerald-500 text-center cursor-pointer">
+                    <div class="text-3xl mb-1">🤩</div>
+                    <div class="font-bold text-xs sm:text-sm text-slate-800">Sangat Paham</div>
+                  </button>
+                  <button type="button" onclick="selectMood('Senang & Cukup Paham 😊')" class="mood-btn pid-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-sky-500 text-center cursor-pointer">
+                    <div class="text-3xl mb-1">😊</div>
+                    <div class="font-bold text-xs sm:text-sm text-slate-800">Cukup Paham</div>
+                  </button>
+                  <button type="button" onclick="selectMood('Masih Perlu Latihan 🤔')" class="mood-btn pid-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-amber-500 text-center cursor-pointer">
+                    <div class="text-3xl mb-1">🤔</div>
+                    <div class="font-bold text-xs sm:text-sm text-slate-800">Perlu Latihan</div>
+                  </button>
+                  <button type="button" onclick="selectMood('Ingin Bertanya ke Guru 🙋')" class="mood-btn pid-btn p-4 rounded-2xl bg-white border-2 border-slate-200 hover:border-rose-500 text-center cursor-pointer">
+                    <div class="text-3xl mb-1">🙋</div>
+                    <div class="font-bold text-xs sm:text-sm text-slate-800">Ingin Bertanya</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- 2. Checklist Konsep yang Dikuasai -->
+              <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <label class="block font-display font-bold text-slate-800 text-base sm:text-lg mb-3">
+                  2. Bagian materi Teks Pidato mana saja yang sudah kamu kuasai? (Boleh pilih lebih dari satu)
+                </label>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-sky-50">
+                    <input type="checkbox" name="mastered" value="Pengertian & Tujuan Pidato Persuasif" class="w-5 h-5 accent-sky-600">
+                    <span class="font-semibold text-sm text-slate-700">Pengertian & Tujuan Pidato Persuasif</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-sky-50">
+                    <input type="checkbox" name="mastered" value="Struktur Pidato (Pembukaan, Isi, Penutup)" class="w-5 h-5 accent-sky-600">
+                    <span class="font-semibold text-sm text-slate-700">Struktur Pidato (Pembukaan, Isi, Penutup)</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-sky-50">
+                    <input type="checkbox" name="mastered" value="Kaidah Kebahasaan (Persuasif, Emotif, Konjungsi)" class="w-5 h-5 accent-sky-600">
+                    <span class="font-semibold text-sm text-slate-700">Kaidah Kebahasaan Teks Pidato</span>
+                  </label>
+                  <label class="flex items-center gap-3 p-3.5 bg-white rounded-xl border border-slate-200 cursor-pointer hover:bg-sky-50">
+                    <input type="checkbox" name="mastered" value="4 Metode Berpidato (Impromptu, Memoriter, Naskah, Ekstemporan)" class="w-5 h-5 accent-sky-600">
+                    <span class="font-semibold text-sm text-slate-700">4 Metode Berpidato</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 3. Pertanyaan Uraian Refleksi -->
+              <div>
+                <label for="refl-learned" class="block font-display font-bold text-slate-800 text-base mb-2">
+                  3. Hal baru apa yang paling berkesan bagimu tentang cara memengaruhi pendengar dalam berpidato?
+                </label>
+                <textarea id="refl-learned" rows="3" placeholder="Tuliskan pemahamanmu di sini..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-sky-500 outline-none font-medium text-slate-800"></textarea>
+              </div>
+
+              <div>
+                <label for="refl-action" class="block font-display font-bold text-slate-800 text-base mb-2">
+                  4. Jika kamu diminta berpidato di depan kelas IX SMPN 1 Kelumpang Barat, tema apa yang ingin kamu sampaikan dan metode apa yang akan kamu pilih?
+                </label>
+                <textarea id="refl-action" rows="3" placeholder="Contoh: Saya ingin menyampaikan pidato tentang menjaga kebersihan sekolah menggunakan metode ekstemporan..." class="w-full p-4 rounded-2xl border-2 border-slate-200 focus:border-emerald-500 outline-none font-medium text-slate-800"></textarea>
+              </div>
+
+              <button type="submit" class="pid-btn w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-sky-600 to-purple-600 hover:from-sky-500 hover:to-purple-500 text-white font-display font-bold text-lg flex items-center justify-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-file-signature"></i>
+                <span>Simpan & Tampilkan Lembar Refleksi</span>
+              </button>
+            </form>
+
+            <!-- Kartu Ringkasan / Sertifikat Refleksi Siswa -->
+            <div id="printable-certificate" class="hidden mt-8 p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-amber-50 via-white to-sky-50 border-4 border-sky-600 shadow-xl animate-pop">
+              <div class="flex items-center justify-between border-b-2 border-sky-200 pb-4 mb-4">
+                <div>
+                  <p class="text-xs font-extrabold text-sky-700 uppercase tracking-wider">SMP Negeri 1 Kelumpang Barat</p>
+                  <h3 class="font-display text-xl sm:text-2xl font-extrabold text-slate-900">Kartu Refleksi Belajar Siswa</h3>
+                </div>
+                <div class="w-12 h-12 rounded-2xl bg-amber-400 text-slate-900 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-award"></i>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm mb-4 bg-white p-4 rounded-2xl border border-slate-200">
+                <div><span class="text-slate-500">Nama Siswa:</span> <strong id="cert-name" class="text-slate-900">-</strong></div>
+                <div><span class="text-slate-500">No. Absen / Kelas:</span> <strong id="cert-absen" class="text-slate-900">-</strong></div>
+                <div><span class="text-slate-500">Mata Pelajaran:</span> <strong class="text-slate-900">Bahasa Indonesia (Kelas 9)</strong></div>
+                <div><span class="text-slate-500">Guru Pengampu:</span> <strong class="text-slate-900">Muzakkir Munzir</strong></div>
+              </div>
+
+              <div class="space-y-3 text-sm text-slate-700">
+                <p><strong>Perasaan Belajar:</strong> <span id="cert-mood" class="text-sky-700 font-bold">-</span></p>
+                <p><strong>Materi Dikuasai:</strong> <span id="cert-mastered" class="font-semibold">-</span></p>
+                <div class="p-3.5 bg-white rounded-xl border border-slate-200">
+                  <p class="text-xs font-bold text-slate-400 uppercase">Hal Berkesan yang Dipelajari:</p>
+                  <p id="cert-learned" class="italic text-slate-800 mt-1">-</p>
+                </div>
+                <div class="p-3.5 bg-white rounded-xl border border-slate-200">
+                  <p class="text-xs font-bold text-slate-400 uppercase">Rencana Praktik Berpidato:</p>
+                  <p id="cert-action" class="italic text-slate-800 mt-1">-</p>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs text-slate-500" id="cert-date">Tanggal: -</span>
+                <button type="button" onclick="window.print()" class="pid-btn px-5 py-2.5 rounded-xl bg-sky-600 text-white font-bold text-sm flex items-center gap-2 cursor-pointer">
+                  <i class="fa-solid fa-print"></i>
+                  <span>Cetak / Simpan PDF</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-6 text-center text-xs sm:text-sm text-slate-500">
+      <p>
+        <strong>MPI Bahasa Indonesia Kelas IX Semester 1</strong> • Materi Teks Pidato • Dikembangkan oleh <strong>Muzakkir Munzir</strong> (SMP Negeri 1 Kelumpang Barat)
+      </p>
+    </footer>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LOGIKA JAVASCRIPT LENGKAP                                             -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE GLOBAL APLIKASI
+    // =========================================================================
+    const appState = {
+      student: {
+        name: '',
+        absen: '',
+        kelas: 'IX A'
+      },
+      currentTab: 'identitas',
+      currentTopic: 0,
+      playerMode: 1, // 1 = Solo, 2 = Duel Layar PID
+      currentMiniGame: 'quiz',
+      selectedMood: 'Sangat Paham & Antusias 🤩'
+    };
+
+    // =========================================================================
+    // 2. SISTEM NOTIFIKASI (PENGGANTI ALERT)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        info: 'bg-sky-600 text-white border-sky-400',
+        success: 'bg-emerald-600 text-white border-emerald-400',
+        warning: 'bg-amber-500 text-white border-amber-300',
+        error: 'bg-rose-600 text-white border-rose-400'
+      };
+      const icons = {
+        info: 'fa-circle-info',
+        success: 'fa-circle-check',
+        warning: 'fa-triangle-exclamation',
+        error: 'fa-circle-xmark'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-xl border-2 font-semibold text-sm animate-pop ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <i class="fa-solid ${icons[type] || icons.info} text-lg"></i>
+        <span class="flex-1">${message}</span>
+      `;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-10px)';
+        toast.style.transition = 'all 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // 3. LOGIKA LOGIN & NAVIGASI HALAMAN
+    // =========================================================================
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const nameInput = document.getElementById('student-name').value.trim();
+      const absenInput = document.getElementById('student-absen').value.trim();
+      const classInput = document.getElementById('student-class').value;
+
+      if (!nameInput) {
+        showToast('Mohon isi Nama Lengkap Siswa terlebih dahulu!', 'error');
+        document.getElementById('student-name').focus();
+        return;
+      }
+      if (!absenInput || parseInt(absenInput) < 1) {
+        showToast('Mohon isi Nomor Absen yang valid!', 'error');
+        document.getElementById('student-absen').focus();
+        return;
+      }
+
+      appState.student = {
+        name: nameInput,
+        absen: absenInput.padStart(2, '0'),
+        kelas: classInput
+      };
+
+      // Update UI Header & Label Pemain 1
+      document.getElementById('header-name').textContent = appState.student.name;
+      document.getElementById('header-absen').textContent = appState.student.absen;
+      document.getElementById('header-class').textContent = 'Kelas ' + appState.student.kelas;
+      document.getElementById('p1-display-label').textContent = `${appState.student.name} (#${appState.student.absen})`;
+
+      // Transisi layar
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('main-app').classList.remove('hidden');
+
+      showToast(`Selamat datang, ${appState.student.name}! Selamat belajar.`, 'success');
+      renderMaterialTopic(0);
+      renderPracticeQuestions();
+      initMiniGame('quiz');
+    });
+
+    function logoutStudent() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById('main-app').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('student-name').value = '';
+      document.getElementById('student-absen').value = '';
+      showToast('Silakan masuk dengan identitas siswa berikutnya.', 'info');
+    }
+
+    function switchTab(tabName) {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      appState.currentTab = tabName;
+
+      // Sembunyikan semua tab
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+      // Update status tombol nav
+      document.querySelectorAll('.nav-pill').forEach(btn => btn.classList.remove('active'));
+      document.getElementById(`nav-${tabName}`).classList.add('active');
+
+      if (tabName === 'game') {
+        initMiniGame(appState.currentMiniGame);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. DATA & RENDER MATERI INTERAKTIF (DENGAN ILUSTRASI SVG)
+    // =========================================================================
+    const materialTopics = [
+      {
+        title: '1. Pengertian & Tujuan Teks Pidato Persuasif',
+        speechText: 'Pidato persuasif adalah kegiatan berbicara di depan umum untuk menyampaikan gagasan, pandangan, dan alasan logis guna meyakinkan serta mengajak pendengar melakukan sesuatu secara sukarela.',
+        html: `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-800 font-bold text-xs uppercase">Konsep Dasar</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">Apa Itu Teks Pidato Persuasif?</h3>
+              <p class="text-slate-700 leading-relaxed text-sm sm:text-base">
+                <strong>Pidato persuasif</strong> adalah pesan yang disampaikan kepada sekelompok khalayak oleh seorang pembicara (<em>orator</em>) dengan tujuan utama <strong>memengaruhi, meyakinkan, dan mengajak</strong> pendengar agar memiliki pandangan yang sama atau melakukan tindakan positif secara sukarela.
+              </p>
+
+              <div class="bg-sky-50 border-l-4 border-sky-600 p-4 rounded-r-2xl space-y-2">
+                <h4 class="font-display font-bold text-sky-900 text-base">3 Kunci Pendekatan Persuasi (Aristoteles):</h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700">
+                  <li><span class="font-extrabold text-sky-700">1. Etika (Ethos):</span> Membangun kepercayaan melalui karakter pembicara yang jujur, santun, dan berwibawa.</li>
+                  <li><span class="font-extrabold text-emerald-700">2. Emosi (Pathos):</span> Menggugah perasaan audiens (empati, bangga, peduli) agar tersentuh hatinya.</li>
+                  <li><span class="font-extrabold text-amber-700">3. Logika (Logos):</span> Menyajikan fakta, data, dan alasan masuk akal sehingga argumen sulit dibantah.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-center bg-gradient-to-b from-sky-50 to-emerald-50 p-6 rounded-3xl border border-sky-100">
+              <!-- Ilustrasi SVG Segitiga Persuasi -->
+              <svg viewBox="0 0 280 230" class="w-full max-w-xs" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="140,25 35,195 245,195" fill="#e0f2fe" stroke="#0284c7" stroke-width="4" stroke-linejoin="round"/>
+                <circle cx="140" cy="135" r="34" fill="#0284c7"/>
+                <text x="140" y="132" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="bold">PIDATO</text>
+                <text x="140" y="145" text-anchor="middle" fill="#fde047" font-size="10" font-weight="bold">PERSUASIF</text>
+                
+                <rect x="95" y="8" width="90" height="28" rx="14" fill="#0369a1"/>
+                <text x="140" y="26" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">ETIKA (Ethos)</text>
+
+                <rect x="5" y="182" width="95" height="28" rx="14" fill="#059669"/>
+                <text x="52" y="200" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">EMOSI (Pathos)</text>
+
+                <rect x="180" y="182" width="95" height="28" rx="14" fill="#d97706"/>
+                <text x="227" y="200" text-anchor="middle" fill="#fff" font-size="11" font-weight="bold">LOGIKA (Logos)</text>
+              </svg>
+              <p class="text-xs text-center text-slate-500 font-semibold mt-2">
+                Gambar 1.1: Pilar Utama Pidato Persuasif yang Efektif
+              </p>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '2. Struktur Teks Pidato Persuasif',
+        speechText: 'Struktur teks pidato terdiri atas tiga bagian utama, yaitu Pembukaan yang berisi salam, sapaan kehormatan, dan ucapan syukur; Isi pidato yang memuat pernyataan posisi, tahap argumen, dan penguatan; serta Penutup yang berisi simpulan, permohonan maaf, dan salam penutup.',
+        html: `
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs uppercase">Sistematika Teks</span>
+                <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Struktur Teks Pidato</h3>
+              </div>
+              <span class="text-xs sm:text-sm font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+                Klik kartu bagian struktur untuk melihat contoh kutipan!
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <!-- Struktur 1: Pembukaan -->
+              <div class="rounded-3xl border-2 border-sky-200 bg-sky-50/70 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-2xl bg-sky-600 text-white font-display font-extrabold flex items-center justify-center">1</span>
+                    <h4 class="font-display font-extrabold text-lg text-sky-900">PEMBUKAAN</h4>
+                  </div>
+                  <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mb-4">
+                    <li>• <strong>Salam Pembuka:</strong> Menyapa hadirin dengan santun.</li>
+                    <li>• <strong>Ucapan Penghormatan:</strong> Menyebut pejabat/tamu dari jabatan tertinggi.</li>
+                    <li>• <strong>Ucapan Syukur:</strong> Memanjatkan puji syukur kepada Tuhan YME.</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-sky-200 text-xs italic text-slate-600">
+                  <strong class="not-italic text-sky-700 block mb-1">Contoh Kutipan:</strong>
+                  "Assalamualaikum wr. wb. Yang terhormat Bapak Kepala SMPN 1 Kelumpang Barat, Bapak/Ibu Guru, serta teman-teman yang saya banggakan. Marilah kita panjatkan puji syukur ke hadirat Tuhan Yang Maha Esa..."
+                </div>
+              </div>
+
+              <!-- Struktur 2: Isi Pidato -->
+              <div class="rounded-3xl border-2 border-emerald-200 bg-emerald-50/70 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-2xl bg-emerald-600 text-white font-display font-extrabold flex items-center justify-center">2</span>
+                    <h4 class="font-display font-extrabold text-lg text-emerald-900">ISI PIDATO</h4>
+                  </div>
+                  <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mb-4">
+                    <li>• <strong>Pernyataan Posisi:</strong> Pendapat/sudut pandang orator terhadap topik.</li>
+                    <li>• <strong>Tahap Argumen:</strong> Alasan logis, fakta, dan data pendukung.</li>
+                    <li>• <strong>Penguatan Pernyataan:</strong> Penegasan ajakan agar pendengar tergerak.</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-emerald-200 text-xs italic text-slate-600">
+                  <strong class="not-italic text-emerald-700 block mb-1">Contoh Kutipan:</strong>
+                  "Sampah plastik di lingkungan sekolah kita kian meningkat. Jika dibiarkan, ekosistem akan tercemar. Oleh karena itu, mari kita mulai membawa botol minum sendiri dari rumah!"
+                </div>
+              </div>
+
+              <!-- Struktur 3: Penutup -->
+              <div class="rounded-3xl border-2 border-amber-200 bg-amber-50/70 p-5 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="w-10 h-10 rounded-2xl bg-amber-500 text-white font-display font-extrabold flex items-center justify-center">3</span>
+                    <h4 class="font-display font-extrabold text-lg text-amber-900">PENUTUP</h4>
+                  </div>
+                  <ul class="text-xs sm:text-sm text-slate-700 space-y-1.5 mb-4">
+                    <li>• <strong>Simpulan Singkat:</strong> Intisari pesan yang disampaikan.</li>
+                    <li>• <strong>Permohonan Maaf:</strong> Atas kekhilafan tutur kata.</li>
+                    <li>• <strong>Salam Penutup:</strong> Mengakhiri pidato dengan hormat.</li>
+                  </ul>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl border border-amber-200 text-xs italic text-slate-600">
+                  <strong class="not-italic text-amber-700 block mb-1">Contoh Kutipan:</strong>
+                  "Demikian yang dapat saya sampaikan. Mohon maaf apabila ada kata yang kurang berkenan. Terima kasih atas perhatiannya. Wassalamualaikum wr. wb."
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '3. Kaidah Kebahasaan Teks Pidato',
+        speechText: 'Kaidah kebahasaan teks pidato meliputi kalimat persuasif yang bersifat mengajak, kosakata emotif yang menggugah perasaan, kata tugas atau konjungsi sebab akibat, kalimat aktif, serta penggunaan kata benda abstrak.',
+        html: `
+          <div class="space-y-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 font-bold text-xs uppercase">Ciri Bahasa</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Kaidah Kebahasaan Teks Pidato</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-2xl bg-white border-2 border-sky-100 shadow-sm">
+                <h4 class="font-display font-bold text-sky-700 text-base mb-1">
+                  <i class="fa-solid fa-bullhorn mr-2"></i>1. Kalimat Persuasif (Ajakan)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 mb-2">Kalimat yang bertujuan membujuk atau mengajak audiens melakukan sesuatu, ditandai kata <em>mari, ayo, hendaklah, sebaiknya</em>.</p>
+                <div class="bg-sky-50 px-3 py-2 rounded-xl text-xs font-semibold text-sky-900">
+                  Contoh: "<u>Marilah</u> kita jaga kebersihan kelas agar belajar menjadi nyaman!"
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border-2 border-emerald-100 shadow-sm">
+                <h4 class="font-display font-bold text-emerald-700 text-base mb-1">
+                  <i class="fa-solid fa-heart mr-2"></i>2. Kosakata Emotif
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 mb-2">Kata-kata yang mampu membangkitkan emosi, empati, atau semangat pendengar.</p>
+                <div class="bg-emerald-50 px-3 py-2 rounded-xl text-xs font-semibold text-emerald-900">
+                  Contoh: "Sungai yang tercemar akan membawa <u>bencana mengerikan</u> bagi <u>masa depan anak cucu</u> kita."
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border-2 border-amber-100 shadow-sm">
+                <h4 class="font-display font-bold text-amber-700 text-base mb-1">
+                  <i class="fa-solid fa-link mr-2"></i>3. Kata Tugas (Konjungsi Kausalitas)
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 mb-2">Kata penghubung yang menyatakan hubungan sebab-akibat atau penyimpulan argumen.</p>
+                <div class="bg-amber-50 px-3 py-2 rounded-xl text-xs font-semibold text-amber-900">
+                  Contoh: <em>sebab, karena, oleh karena itu, dengan demikian, akibatnya.</em>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-2xl bg-white border-2 border-purple-100 shadow-sm">
+                <h4 class="font-display font-bold text-purple-700 text-base mb-1">
+                  <i class="fa-solid fa-cube mr-2"></i>4. Kata Benda Abstrak & Sinonim
+                </h4>
+                <p class="text-xs sm:text-sm text-slate-600 mb-2">Nomina yang tidak berwujud fisik (konsep/nilai) serta pengulangan sinonim untuk penegasan.</p>
+                <div class="bg-purple-50 px-3 py-2 rounded-xl text-xs font-semibold text-purple-900">
+                  Contoh: <em>kedisiplinan, kejujuran, semangat, persatuan, keberhasilan.</em>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        title: '4. Empat Metode Penyampaian Pidato',
+        speechText: 'Terdapat empat metode berpidato, yaitu: pertama Impromptu atau dadakan tanpa persiapan; kedua Memoriter atau menghafal seluruh naskah; ketiga Naskah atau membaca teks lengkap secara resmi; dan keempat Ekstemporan yaitu menyiapkan catatan kecil berisi garis besar pokok pidato.',
+        html: `
+          <div class="space-y-5">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 font-bold text-xs uppercase">Teknik Berbicara</span>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">4 Metode dalam Berpidato</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <!-- Impromptu -->
+              <div class="p-5 rounded-3xl bg-rose-50 border-2 border-rose-200 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-rose-500 text-white flex items-center justify-center text-3xl mb-3 shadow">
+                  <i class="fa-solid fa-bolt-lightning"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-lg text-rose-900">1. Impromptu</h4>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-rose-200 text-rose-900 text-xs font-bold mb-2">Dadakan / Spontan</span>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Berpidato secara tiba-tiba tanpa persiapan naskah sebelumnya. Mengandalkan wawasan dan pengalaman spontan orator.
+                </p>
+              </div>
+
+              <!-- Memoriter -->
+              <div class="p-5 rounded-3xl bg-amber-50 border-2 border-amber-200 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500 text-white flex items-center justify-center text-3xl mb-3 shadow">
+                  <i class="fa-solid fa-brain"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-lg text-amber-900">2. Memoriter</h4>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold mb-2">Menghafal Naskah</span>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Menulis naskah pidato terlebih dahulu lalu menghafalkannya kata demi kata. Sering digunakan dalam lomba pidato.
+                </p>
+              </div>
+
+              <!-- Naskah -->
+              <div class="p-5 rounded-3xl bg-sky-50 border-2 border-sky-200 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-sky-600 text-white flex items-center justify-center text-3xl mb-3 shadow">
+                  <i class="fa-solid fa-file-lines"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-lg text-sky-900">3. Naskah</h4>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-200 text-sky-900 text-xs font-bold mb-2">Membaca Teks</span>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Membacakan teks pidato lengkap dari awal hingga akhir. Biasanya digunakan dalam upacara resmi atau pidato kenegaraan.
+                </p>
+              </div>
+
+              <!-- Ekstemporan -->
+              <div class="p-5 rounded-3xl bg-emerald-50 border-2 border-emerald-200 text-center">
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-600 text-white flex items-center justify-center text-3xl mb-3 shadow">
+                  <i class="fa-solid fa-clipboard-list"></i>
+                </div>
+                <h4 class="font-display font-extrabold text-lg text-emerald-900">4. Ekstemporan</h4>
+                <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-xs font-bold mb-2">Catatan Kecil / Poin</span>
+                <p class="text-xs text-slate-700 leading-relaxed">
+                  Menyiapkan catatan kecil berisi kerangka/poin penting, lalu mengembangkannya secara alami saat berbicara. Paling komunikatif!
+                </p>
+              </div>
+            </div>
+          </div>
+        `
+      }
+    ];
+
+    function selectTopic(index) {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      appState.currentTopic = index;
+
+      document.querySelectorAll('.topic-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-sky-600 bg-sky-600 text-white cursor-pointer';
+          btn.querySelectorAll('div').forEach(d => d.classList.remove('text-emerald-600', 'text-amber-600', 'text-purple-600', 'text-slate-500'));
+        } else {
+          btn.className = 'topic-btn pid-btn p-4 rounded-2xl text-left border-2 border-slate-200 bg-white text-slate-800 hover:border-sky-400 cursor-pointer';
+        }
+      });
+
+      renderMaterialTopic(index);
+    }
+
+    function renderMaterialTopic(index) {
+      const display = document.getElementById('material-display');
+      display.innerHTML = materialTopics[index].html;
+    }
+
+    function speakCurrentMaterial() {
+      if (!('speechSynthesis' in window)) {
+        showToast('Peramban ini tidak mendukung fitur pembaca suara.', 'warning');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(materialTopics[appState.currentTopic].speechText);
+      utterance.lang = 'id-ID';
+      utterance.rate = 0.98;
+      window.speechSynthesis.speak(utterance);
+      showToast('Membacakan ringkasan materi...', 'info');
+    }
+
+    // =========================================================================
+    // 5. GAME EDUKASI (MODE 1 PLAYER & MODE 2 PLAYER SPLIT-SCREEN PID)
+    // =========================================================================
+    const speedQuizQuestions = [
+      {
+        q: 'Bagian pidato yang memuat salam pembuka, ucapan penghormatan, dan puji syukur disebut...',
+        options: ['Pembukaan', 'Isi Pidato', 'Penutup', 'Argumen'],
+        answer: 0
+      },
+      {
+        q: 'Metode berpidato dengan membawa catatan kecil berisi garis besar/poin penting adalah...',
+        options: ['Impromptu', 'Memoriter', 'Naskah', 'Ekstemporan'],
+        answer: 3
+      },
+      {
+        q: 'Manakah yang merupakan contoh kalimat persuasif dalam pidato?',
+        options: ['Kemarin hujan turun deras.', 'Marilah kita budayakan antre!', 'Buku itu tebal sekali.', 'Siapa yang piket hari ini?'],
+        answer: 1
+      },
+      {
+        q: 'Pendekatan persuasi yang mengandalkan fakta, data, dan alasan masuk akal disebut...',
+        options: ['Ethos (Etika)', 'Pathos (Emosi)', 'Logos (Logika)', 'Mitos'],
+        answer: 2
+      },
+      {
+        q: 'Kata penghubung "oleh karena itu" dan "sebab" dalam teks pidato termasuk jenis...',
+        options: ['Konjungsi Kausalitas', 'Kata Ganti Orang', 'Kata Bilangan', 'Kata Sandang'],
+        answer: 0
+      },
+      {
+        q: 'Berpidato secara mendadak tanpa persiapan teks sebelumnya disebut metode...',
+        options: ['Naskah', 'Impromptu', 'Ekstemporan', 'Memoriter'],
+        answer: 1
+      }
+    ];
+
+    const pictureQuizData = [
+      {
+        title: 'Perhatikan Ilustrasi Situasi Berpidato Berikut!',
+        clue: 'Pembicara membawa selembar kartu kecil bertuliskan poin-poin utama lalu mengembangkannya secara luwes di depan audiens.',
+        svg: `
+          <svg viewBox="0 0 240 160" class="w-56 h-36 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="160" rx="20" fill="#ecfdf5"/>
+            <circle cx="95" cy="52" r="20" fill="#fed7aa"/>
+            <path d="M65 120 C65 82, 125 82, 125 120 Z" fill="#059669"/>
+            <rect x="135" y="55" width="62" height="44" rx="6" fill="#ffffff" stroke="#059669" stroke-width="3"/>
+            <line x1="145" y1="68" x2="185" y2="68" stroke="#059669" stroke-width="3"/>
+            <line x1="145" y1="78" x2="178" y2="78" stroke="#059669" stroke-width="3"/>
+            <line x1="145" y1="88" x2="182" y2="88" stroke="#059669" stroke-width="3"/>
+            <text x="166" y="114" text-anchor="middle" fill="#065f46" font-size="10" font-weight="bold">Kartu Poin</text>
+          </svg>
+        `,
+        options: ['Metode Ekstemporan', 'Metode Impromptu', 'Metode Naskah Penuh', 'Metode Membaca Buku'],
+        answer: 0
+      },
+      {
+        title: 'Analisis Gambar Struktur Pidato Ini!',
+        clue: 'Bagian awal ini berisi sapaan: "Yang terhormat Kepala SMPN 1 Kelumpang Barat..." serta puji syukur.',
+        svg: `
+          <svg viewBox="0 0 240 160" class="w-56 h-36 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="160" rx="20" fill="#e0f2fe"/>
+            <rect x="45" y="25" width="150" height="32" rx="10" fill="#0284c7"/>
+            <text x="120" y="45" text-anchor="middle" fill="#fff" font-size="12" font-weight="bold">1. ??? (Salam & Sapaan)</text>
+            <rect x="45" y="65" width="150" height="32" rx="10" fill="#bae6fd"/>
+            <text x="120" y="85" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">2. Isi & Argumen</text>
+            <rect x="45" y="105" width="150" height="32" rx="10" fill="#bae6fd"/>
+            <text x="120" y="125" text-anchor="middle" fill="#0369a1" font-size="11" font-weight="bold">3. Penutup & Salam</text>
+          </svg>
+        `,
+        options: ['Penutup Pidato', 'Pembukaan Pidato', 'Daftar Pustaka', 'Lampiran Data'],
+        answer: 1
+      },
+      {
+        title: 'Identifikasi Pendekatan Persuasi pada Poster Ini!',
+        clue: 'Pembicara menampilkan grafik data statistik kenaikan sampah plastik 40% untuk meyakinkan pendengar.',
+        svg: `
+          <svg viewBox="0 0 240 160" class="w-56 h-36 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="160" rx="20" fill="#fffbeb"/>
+            <rect x="55" y="85" width="24" height="45" rx="4" fill="#f59e0b"/>
+            <rect x="95" y="65" width="24" height="65" rx="4" fill="#d97706"/>
+            <rect x="135" y="38" width="24" height="92" rx="4" fill="#b45309"/>
+            <text x="147" y="30" text-anchor="middle" fill="#92400e" font-size="11" font-weight="bold">+40% DATA</text>
+            <line x1="40" y1="132" x2="185" y2="132" stroke="#78350f" stroke-width="3"/>
+          </svg>
+        `,
+        options: ['Pendekatan Logos (Logika/Fakta)', 'Pendekatan Emosi Saja', 'Metode Dadakan', 'Salam Penutup'],
+        answer: 0
+      },
+      {
+        title: 'Tebak Metode Berpidato dari Ilustrasi Ini!',
+        clue: 'Pejabat upacara membacakan lembaran teks pidato resmi secara lengkap dari awal sampai akhir.',
+        svg: `
+          <svg viewBox="0 0 240 160" class="w-56 h-36 mx-auto" xmlns="http://www.w3.org/2000/svg">
+            <rect width="240" height="160" rx="20" fill="#f3e8ff"/>
+            <rect x="75" y="25" width="90" height="110" rx="8" fill="#ffffff" stroke="#7e22ce" stroke-width="3"/>
+            <line x1="90" y1="45" x2="150" y2="45" stroke="#9333ea" stroke-width="3"/>
+            <line x1="90" y1="60" x2="150" y2="60" stroke="#9333ea" stroke-width="3"/>
+            <line x1="90" y1="75" x2="150" y2="75" stroke="#9333ea" stroke-width="3"/>
+            <line x1="90" y1="90" x2="150" y2="90" stroke="#9333ea" stroke-width="3"/>
+            <line x1="90" y1="105" x2="135" y2="105" stroke="#9333ea" stroke-width="3"/>
+          </svg>
+        `,
+        options: ['Metode Memoriter', 'Metode Naskah (Manuskrip)', 'Metode Impromptu', 'Metode Dialog'],
+        answer: 1
+      }
+    ];
+
+    const puzzleCorrectOrder = [
+      { id: 1, label: 'Salam Pembuka', text: 'Assalamualaikum warahmatullahi wabarakatuh. Selamat pagi dan salam sejahtera untuk kita semua.' },
+      { id: 2, label: 'Ucapan Penghormatan & Syukur', text: 'Yang terhormat Bapak Kepala SMPN 1 Kelumpang Barat beserta Bapak/Ibu guru. Puji syukur kita panjatkan ke hadirat Tuhan YME atas nikmat sehat hari ini.' },
+      { id: 3, label: 'Isi & Argumen Persuasif', text: 'Hadirin yang berbahagia, kedisiplinan waktu adalah kunci kesuksesan pelajar. Datang tepat waktu melatih tanggung jawab kita sejak dini.' },
+      { id: 4, label: 'Ajakan / Persuasi', text: 'Oleh karena itu, marilah kita bersama-sama membiasakan hadir di sekolah sebelum bel masuk berbunyi!' },
+      { id: 5, label: 'Penutup & Salam', text: 'Demikian pidato singkat ini saya sampaikan. Mohon maaf atas segala kekurangan. Wassalamualaikum warahmatullahi wabarakatuh.' }
+    ];
+
+    // State permainan aktif
+    let gameState = {
+      qIndex: 0,
+      p1Score: 0,
+      p2Score: 0,
+      locked: false,
+      puzzleItems: [],
+      selectedSwapIdx: null,
+      p2PuzzleItems: [],
+      p2SelectedSwapIdx: null
+    };
+
+    function setPlayerMode(mode) {
+      appState.playerMode = mode;
+      const btn1 = document.getElementById('btn-mode-1p');
+      const btn2 = document.getElementById('btn-mode-2p');
+      const p2Bar = document.getElementById('p2-name-bar');
+
+      if (mode === 1) {
+        btn1.className = 'pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-sky-600 text-white flex items-center gap-2 cursor-pointer';
+        btn2.className = 'pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-white text-slate-700 flex items-center gap-2 cursor-pointer';
+        p2Bar.classList.add('hidden');
+      } else {
+        btn2.className = 'pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-amber-500 text-white flex items-center gap-2 cursor-pointer';
+        btn1.className = 'pid-btn px-5 py-3 rounded-xl font-display font-bold text-sm sm:text-base bg-white text-slate-700 flex items-center gap-2 cursor-pointer';
+        p2Bar.classList.remove('hidden');
+      }
+
+      initMiniGame(appState.currentMiniGame);
+    }
+
+    function selectMiniGame(gameType) {
+      appState.currentMiniGame = gameType;
+      ['quiz', 'picture', 'puzzle'].forEach(type => {
+        const card = document.getElementById(`game-card-${type}`);
+        if (type === gameType) {
+          card.className = 'game-selector pid-btn p-4 rounded-2xl border-2 border-sky-600 bg-sky-50 text-left flex items-center gap-4 cursor-pointer';
+        } else {
+          card.className = 'game-selector pid-btn p-4 rounded-2xl border-2 border-slate-200 bg-white text-left flex items-center gap-4 cursor-pointer';
+        }
+      });
+      initMiniGame(gameType);
+    }
+
+    function initMiniGame(type) {
+      gameState.qIndex = 0;
+      gameState.p1Score = 0;
+      gameState.p2Score = 0;
+      gameState.locked = false;
+
+      if (type === 'quiz') {
+        renderSpeedQuiz();
+      } else if (type === 'picture') {
+        renderPictureQuiz();
+      } else if (type === 'puzzle') {
+        gameState.puzzleItems = shuffleArray([...puzzleCorrectOrder]);
+        gameState.selectedSwapIdx = null;
+        gameState.p2PuzzleItems = shuffleArray([...puzzleCorrectOrder]);
+        gameState.p2SelectedSwapIdx = null;
+        renderPuzzleGame();
+      }
+    }
+
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function getPlayerNames() {
+      const p1 = appState.student.name || 'Pemain 1';
+      const p2Input = document.getElementById('p2-name-input');
+      const p2 = (p2Input && p2Input.value.trim()) ? p2Input.value.trim() : 'Pemain 2';
+      return { p1, p2 };
+    }
+
+    // --- MINI GAME 1: ADU CEPAT KUIS (1P & 2P SPLIT-SCREEN) ---
+    function renderSpeedQuiz() {
+      const arena = document.getElementById('game-arena');
+      const { p1, p2 } = getPlayerNames();
+
+      if (gameState.qIndex >= speedQuizQuestions.length) {
+        renderGameOverScreen(p1, p2, speedQuizQuestions.length * 100);
+        return;
+      }
+
+      const item = speedQuizQuestions[gameState.qIndex];
+
+      if (appState.playerMode === 1) {
+        // MODE 1 PEMAIN
+        arena.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-6 animate-pop">
+            <div class="flex items-center justify-between bg-sky-50 px-5 py-3 rounded-2xl border border-sky-200">
+              <span class="font-bold text-sky-800">Soal ${gameState.qIndex + 1} / ${speedQuizQuestions.length}</span>
+              <span class="font-display font-extrabold text-lg text-emerald-700">Skor ${p1}: ${gameState.p1Score}</span>
+            </div>
+
+            <div class="p-6 rounded-3xl bg-slate-900 text-white text-center shadow-lg">
+              <p class="font-display text-lg sm:text-2xl font-bold leading-snug">${item.q}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              ${item.options.map((opt, idx) => `
+                <button onclick="handleQuizAnswer(1, ${idx})" class="pid-btn p-5 rounded-2xl bg-white hover:bg-sky-50 border-2 border-slate-200 hover:border-sky-500 text-left font-bold text-base sm:text-lg text-slate-800 flex items-center gap-3 cursor-pointer">
+                  <span class="w-9 h-9 rounded-xl bg-sky-100 text-sky-700 font-display font-extrabold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                  <span>${opt}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // MODE 2 PEMAIN SPLIT-SCREEN PID (KIRI VS KANAN)
+        arena.innerHTML = `
+          <div class="space-y-5 animate-pop">
+            <!-- Papan Skor Duel & Pertanyaan Tengah -->
+            <div class="grid grid-cols-3 items-center gap-2 bg-slate-900 text-white p-4 rounded-2xl">
+              <div class="text-left">
+                <span class="text-xs text-sky-300 font-bold block">PEMAIN 1 (KIRI)</span>
+                <span class="font-display font-extrabold text-base sm:text-xl text-sky-400">${p1}: ${gameState.p1Score}</span>
+              </div>
+              <div class="text-center">
+                <span class="px-3 py-1 rounded-full bg-amber-500 text-slate-900 font-extrabold text-xs">SOAL ${gameState.qIndex + 1}/${speedQuizQuestions.length}</span>
+              </div>
+              <div class="text-right">
+                <span class="text-xs text-amber-300 font-bold block">PEMAIN 2 (KANAN)</span>
+                <span class="font-display font-extrabold text-base sm:text-xl text-amber-400">${p2}: ${gameState.p2Score}</span>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-gradient-to-r from-sky-50 via-white to-amber-50 border-2 border-slate-200 text-center">
+              <p class="font-display text-lg sm:text-2xl font-extrabold text-slate-900">${item.q}</p>
+              <p class="text-xs text-slate-500 mt-1 font-semibold">Rebutan sentuh jawaban yang benar di sisi layarmu!</p>
+            </div>
+
+            <!-- Arena Split Screen Kiri & Kanan -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Zona Pemain 1 -->
+              <div class="p-4 rounded-3xl bg-sky-50/90 border-2 border-sky-300 space-y-3">
+                <div class="text-center font-display font-extrabold text-sky-800 text-sm uppercase tracking-wider">
+                  <i class="fa-solid fa-hand-pointer mr-1"></i> Zona ${p1}
+                </div>
+                ${item.options.map((opt, idx) => `
+                  <button onclick="handleQuizAnswer(1, ${idx})" class="pid-btn w-full p-4 rounded-2xl bg-white hover:bg-sky-100 border-2 border-sky-200 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center gap-3 cursor-pointer">
+                    <span class="w-8 h-8 rounded-lg bg-sky-600 text-white font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Zona Pemain 2 -->
+              <div class="p-4 rounded-3xl bg-amber-50/90 border-2 border-amber-300 space-y-3">
+                <div class="text-center font-display font-extrabold text-amber-800 text-sm uppercase tracking-wider">
+                  <i class="fa-solid fa-hand-pointer mr-1"></i> Zona ${p2}
+                </div>
+                ${item.options.map((opt, idx) => `
+                  <button onclick="handleQuizAnswer(2, ${idx})" class="pid-btn w-full p-4 rounded-2xl bg-white hover:bg-amber-100 border-2 border-amber-200 text-left font-bold text-sm sm:text-base text-slate-800 flex items-center gap-3 cursor-pointer">
+                    <span class="w-8 h-8 rounded-lg bg-amber-500 text-white font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                    <span>${opt}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handleQuizAnswer(playerNum, selectedIdx) {
+      if (gameState.locked) return;
+      gameState.locked = true;
+
+      const item = speedQuizQuestions[gameState.qIndex];
+      const { p1, p2 } = getPlayerNames();
+      const playerName = playerNum === 1 ? p1 : p2;
+
+      if (selectedIdx === item.answer) {
+        if (playerNum === 1) gameState.p1Score += 100;
+        else gameState.p2Score += 100;
+        showToast(`Benar! +100 poin untuk ${playerName}!`, 'success');
+      } else {
+        if (appState.playerMode === 2) {
+          // Di mode duel, jika salah poin dikurangi 25 agar tidak asal pencet
+          if (playerNum === 1) gameState.p1Score = Math.max(0, gameState.p1Score - 25);
+          else gameState.p2Score = Math.max(0, gameState.p2Score - 25);
+          showToast(`Kurang tepat (${playerName})! Jawaban benar: ${item.options[item.answer]}`, 'error');
+        } else {
+          showToast(`Kurang tepat! Jawaban benar: ${item.options[item.answer]}`, 'error');
+        }
+      }
+
+      setTimeout(() => {
+        gameState.qIndex++;
+        gameState.locked = false;
+        renderSpeedQuiz();
+      }, 950);
+    }
+
+    // --- MINI GAME 2: TEBAK GAMBAR & METODE PIDATO ---
+    function renderPictureQuiz() {
+      const arena = document.getElementById('game-arena');
+      const { p1, p2 } = getPlayerNames();
+
+      if (gameState.qIndex >= pictureQuizData.length) {
+        renderGameOverScreen(p1, p2, pictureQuizData.length * 100);
+        return;
+      }
+
+      const item = pictureQuizData[gameState.qIndex];
+
+      if (appState.playerMode === 1) {
+        arena.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+            <div class="flex items-center justify-between bg-emerald-50 px-5 py-3 rounded-2xl border border-emerald-200">
+              <span class="font-bold text-emerald-800">Gambar ${gameState.qIndex + 1} / ${pictureQuizData.length}</span>
+              <span class="font-display font-extrabold text-lg text-emerald-700">Skor ${p1}: ${gameState.p1Score}</span>
+            </div>
+
+            <div class="p-5 rounded-3xl bg-white border-2 border-slate-200 text-center space-y-3">
+              <h3 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">${item.title}</h3>
+              ${item.svg}
+              <p class="text-xs sm:text-sm text-slate-600 max-w-xl mx-auto bg-slate-50 p-3 rounded-xl">${item.clue}</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.options.map((opt, idx) => `
+                <button onclick="handlePictureAnswer(1, ${idx})" class="pid-btn p-4 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-slate-200 hover:border-emerald-500 font-bold text-sm sm:text-base text-slate-800 cursor-pointer">
+                  ${opt}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // MODE 2 PEMAIN TEBAK GAMBAR
+        arena.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="grid grid-cols-3 items-center bg-slate-900 text-white p-3.5 rounded-2xl">
+              <div class="font-display font-extrabold text-sky-400 text-sm sm:text-lg">${p1}: ${gameState.p1Score}</div>
+              <div class="text-center text-xs font-bold text-amber-300">GAMBAR ${gameState.qIndex + 1}/${pictureQuizData.length}</div>
+              <div class="text-right font-display font-extrabold text-amber-400 text-sm sm:text-lg">${p2}: ${gameState.p2Score}</div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <!-- Kolom Pemain 1 -->
+              <div class="lg:col-span-4 p-4 rounded-3xl bg-sky-50 border-2 border-sky-300 space-y-2.5">
+                <div class="text-center font-extrabold text-xs text-sky-800 uppercase">${p1}</div>
+                ${item.options.map((opt, idx) => `
+                  <button onclick="handlePictureAnswer(1, ${idx})" class="pid-btn w-full p-3.5 rounded-xl bg-white border border-sky-200 font-bold text-xs sm:text-sm text-slate-800 cursor-pointer">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+
+              <!-- Ilustrasi Tengah -->
+              <div class="lg:col-span-4 p-4 rounded-3xl bg-white border-2 border-slate-200 text-center space-y-2">
+                <h4 class="font-display font-bold text-sm text-slate-900">${item.title}</h4>
+                ${item.svg}
+                <p class="text-xs text-slate-600">${item.clue}</p>
+              </div>
+
+              <!-- Kolom Pemain 2 -->
+              <div class="lg:col-span-4 p-4 rounded-3xl bg-amber-50 border-2 border-amber-300 space-y-2.5">
+                <div class="text-center font-extrabold text-xs text-amber-800 uppercase">${p2}</div>
+                ${item.options.map((opt, idx) => `
+                  <button onclick="handlePictureAnswer(2, ${idx})" class="pid-btn w-full p-3.5 rounded-xl bg-white border border-amber-200 font-bold text-xs sm:text-sm text-slate-800 cursor-pointer">
+                    ${opt}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function handlePictureAnswer(playerNum, selectedIdx) {
+      if (gameState.locked) return;
+      gameState.locked = true;
+
+      const item = pictureQuizData[gameState.qIndex];
+      const { p1, p2 } = getPlayerNames();
+      const playerName = playerNum === 1 ? p1 : p2;
+
+      if (selectedIdx === item.answer) {
+        if (playerNum === 1) gameState.p1Score += 100;
+        else gameState.p2Score += 100;
+        showToast(`Tepat sekali, ${playerName}! +100 poin`, 'success');
+      } else {
+        showToast(`Belum tepat (${playerName})! Jawaban: ${item.options[item.answer]}`, 'error');
+      }
+
+      setTimeout(() => {
+        gameState.qIndex++;
+        gameState.locked = false;
+        renderPictureQuiz();
+      }, 950);
+    }
+
+    // --- MINI GAME 3: SUSUN PUZZLE STRUKTUR TEKS PIDATO (TAP-TO-SWAP PID) ---
+    function renderPuzzleGame() {
+      const arena = document.getElementById('game-arena');
+      const { p1, p2 } = getPlayerNames();
+
+      if (appState.playerMode === 1) {
+        arena.innerHTML = `
+          <div class="max-w-3xl mx-auto space-y-5 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-amber-50 px-5 py-3.5 rounded-2xl border border-amber-200">
+              <div>
+                <h3 class="font-display font-extrabold text-slate-900">Susun Puzzle Struktur Pidato</h3>
+                <p class="text-xs text-slate-600">Sentuh 2 potongan paragraf untuk menukar posisinya hingga urut dari atas ke bawah!</p>
+              </div>
+              <button onclick="checkPuzzleOrder(1)" class="pid-btn px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm cursor-pointer">
+                <i class="fa-solid fa-check mr-1"></i> Cek Urutan
+              </button>
+            </div>
+
+            <div class="space-y-3">
+              ${gameState.puzzleItems.map((piece, idx) => {
+                const isSelected = gameState.selectedSwapIdx === idx;
+                return `
+                  <div onclick="tapPuzzlePiece(1, ${idx})" class="pid-btn p-4 rounded-2xl border-2 ${isSelected ? 'border-amber-500 bg-amber-50 ring-4 ring-amber-400/20' : 'border-slate-200 bg-white hover:border-sky-400'} cursor-pointer flex items-start gap-3">
+                    <span class="w-8 h-8 rounded-xl ${isSelected ? 'bg-amber-500 text-white' : 'bg-slate-100 text-slate-700'} font-display font-extrabold flex items-center justify-center shrink-0 mt-0.5">
+                      ${idx + 1}
+                    </span>
+                    <div class="text-xs sm:text-sm text-slate-800 font-medium leading-relaxed">
+                      ${piece.text}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // MODE 2 PEMAIN LOMBA SUSUN PUZZLE PID
+        arena.innerHTML = `
+          <div class="space-y-4 animate-pop">
+            <div class="bg-slate-900 text-white p-3.5 rounded-2xl text-center">
+              <h3 class="font-display font-bold text-base sm:text-lg text-amber-300">Lomba Cepat Susun Urutan Teks Pidato (Kiri vs Kanan)</h3>
+              <p class="text-xs text-slate-300">Sentuh 2 potongan teks untuk menukar urutannya (Salam Pembuka → Penghormatan → Isi → Ajakan → Penutup)</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- Puzzle Pemain 1 -->
+              <div class="p-4 rounded-3xl bg-sky-50 border-2 border-sky-300 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-sky-900 text-sm">${p1}</span>
+                  <button onclick="checkPuzzleOrder(1)" class="pid-btn px-3.5 py-1.5 rounded-xl bg-sky-600 text-white font-bold text-xs cursor-pointer">Cek P1</button>
+                </div>
+                ${gameState.puzzleItems.map((piece, idx) => {
+                  const isSelected = gameState.selectedSwapIdx === idx;
+                  return `
+                    <div onclick="tapPuzzlePiece(1, ${idx})" class="pid-btn p-3 rounded-xl border-2 ${isSelected ? 'border-amber-500 bg-amber-100' : 'border-sky-200 bg-white'} cursor-pointer flex items-start gap-2.5">
+                      <span class="w-6 h-6 rounded-lg bg-sky-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <p class="text-xs text-slate-800 leading-snug">${piece.text}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Puzzle Pemain 2 -->
+              <div class="p-4 rounded-3xl bg-amber-50 border-2 border-amber-300 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-display font-extrabold text-amber-900 text-sm">${p2}</span>
+                  <button onclick="checkPuzzleOrder(2)" class="pid-btn px-3.5 py-1.5 rounded-xl bg-amber-600 text-white font-bold text-xs cursor-pointer">Cek P2</button>
+                </div>
+                ${gameState.p2PuzzleItems.map((piece, idx) => {
+                  const isSelected = gameState.p2SelectedSwapIdx === idx;
+                  return `
+                    <div onclick="tapPuzzlePiece(2, ${idx})" class="pid-btn p-3 rounded-xl border-2 ${isSelected ? 'border-sky-500 bg-sky-100' : 'border-amber-200 bg-white'} cursor-pointer flex items-start gap-2.5">
+                      <span class="w-6 h-6 rounded-lg bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+                      <p class="text-xs text-slate-800 leading-snug">${piece.text}</p>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function tapPuzzlePiece(playerNum, idx) {
+      if (playerNum === 1) {
+        if (gameState.selectedSwapIdx === null) {
+          gameState.selectedSwapIdx = idx;
+        } else {
+          const temp = gameState.puzzleItems[gameState.selectedSwapIdx];
+          gameState.puzzleItems[gameState.selectedSwapIdx] = gameState.puzzleItems[idx];
+          gameState.puzzleItems[idx] = temp;
+          gameState.selectedSwapIdx = null;
+        }
+      } else {
+        if (gameState.p2SelectedSwapIdx === null) {
+          gameState.p2SelectedSwapIdx = idx;
+        } else {
+          const temp = gameState.p2PuzzleItems[gameState.p2SelectedSwapIdx];
+          gameState.p2PuzzleItems[gameState.p2SelectedSwapIdx] = gameState.p2PuzzleItems[idx];
+          gameState.p2PuzzleItems[idx] = temp;
+          gameState.p2SelectedSwapIdx = null;
+        }
+      }
+      renderPuzzleGame();
+    }
+
+    function checkPuzzleOrder(playerNum) {
+      const { p1, p2 } = getPlayerNames();
+      const arr = playerNum === 1 ? gameState.puzzleItems : gameState.p2PuzzleItems;
+      const playerName = playerNum === 1 ? p1 : p2;
+
+      let correctCount = 0;
+      arr.forEach((item, index) => {
+        if (item.id === index + 1) correctCount++;
+      });
+
+      if (correctCount === puzzleCorrectOrder.length) {
+        if (playerNum === 1) gameState.p1Score = 500;
+        else gameState.p2Score = 500;
+        showToast(`Luar biasa, ${playerName}! Susunan teks pidato 100% tepat!`, 'success');
+        renderGameOverScreen(p1, p2, 500);
+      } else {
+        showToast(`${playerName}: Baru ${correctCount} dari ${puzzleCorrectOrder.length} posisi yang tepat. Ayo tukar lagi!`, 'warning');
+      }
+    }
+
+    function renderGameOverScreen(p1, p2, maxScore) {
+      const arena = document.getElementById('game-arena');
+      let winnerBanner = '';
+
+      if (appState.playerMode === 2) {
+        if (gameState.p1Score > gameState.p2Score) {
+          winnerBanner = `🏆 Pemenang Duel PID: ${p1}!`;
+        } else if (gameState.p2Score > gameState.p1Score) {
+          winnerBanner = `🏆 Pemenang Duel PID: ${p2}!`;
+        } else {
+          winnerBanner = `🤝 Hasil Seri! Kedua Pemain Sama Hebatnya!`;
+        }
+      } else {
+        winnerBanner = `🎉 Permainan Selesai, ${p1}!`;
+      }
+
+      arena.innerHTML = `
+        <div class="max-w-xl mx-auto text-center py-6 space-y-6 animate-pop">
+          <div class="w-20 h-20 mx-auto rounded-3xl bg-amber-400 text-slate-900 flex items-center justify-center text-4xl shadow-lg">
+            <i class="fa-solid fa-trophy"></i>
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">${winnerBanner}</h3>
+          
+          <div class="grid grid-cols-1 ${appState.playerMode === 2 ? 'sm:grid-cols-2' : ''} gap-4">
+            <div class="p-5 rounded-2xl bg-sky-50 border-2 border-sky-300">
+              <div class="text-xs font-bold text-sky-700 uppercase">${p1}</div>
+              <div class="font-display text-4xl font-black text-sky-900 mt-1">${gameState.p1Score}</div>
+            </div>
+            ${appState.playerMode === 2 ? `
+              <div class="p-5 rounded-2xl bg-amber-50 border-2 border-amber-300">
+                <div class="text-xs font-bold text-amber-700 uppercase">${p2}</div>
+                <div class="font-display text-4xl font-black text-amber-900 mt-1">${gameState.p2Score}</div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button onclick="initMiniGame('${appState.currentMiniGame}')" class="pid-btn px-6 py-3.5 rounded-2xl bg-sky-600 text-white font-display font-bold cursor-pointer">
+              <i class="fa-solid fa-rotate-right mr-1.5"></i> Main Lagi
+            </button>
+            <button onclick="switchTab('latihan')" class="pid-btn px-6 py-3.5 rounded-2xl bg-emerald-600 text-white font-display font-bold cursor-pointer">
+              Lanjut Soal Latihan <i class="fa-solid fa-arrow-right ml-1.5"></i>
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. SOAL LATIHAN (10 PILIHAN GANDA + 5 ISIAN SINGKAT)
+    // =========================================================================
+    const pgQuestions = [
+      {
+        q: 'Tujuan utama dari penyampaian teks pidato persuasif di depan khalayak adalah...',
+        options: [
+          'Menceritakan pengalaman pribadi yang lucu agar pendengar tertawa',
+          'Meyakinkan dan mengajak pendengar agar melakukan sesuatu secara sukarela',
+          'Melaporkan hasil pengamatan ilmiah secara kaku tanpa opini',
+          'Menghibur tamu undangan dengan nyanyian dan pantun jenaka'
+        ],
+        answer: 1,
+        explanation: 'Pidato persuasif bertujuan memengaruhi, meyakinkan, dan mengajak audiens mengikuti gagasan pembicara secara sukarela.'
+      },
+      {
+        q: 'Perhatikan kutipan pidato berikut!\n"Yang terhormat Kepala SMPN 1 Kelumpang Barat, Bapak dan Ibu Guru yang saya hormati, serta teman-teman kelas IX yang saya banggakan."\nKutipan tersebut termasuk bagian struktur...',
+        options: [
+          'Salam penutup',
+          'Pernyataan posisi',
+          'Ucapan penghormatan pada bagian pembukaan',
+          'Penguatan argumen'
+        ],
+        answer: 2,
+        explanation: 'Menyapa pejabat/hadirin secara berurutan dari jabatan tertinggi merupakan ucapan penghormatan pada struktur pembukaan pidato.'
+      },
+      {
+        q: 'Pendekatan persuasi yang dilakukan dengan cara menyentuh perasaan, empati, dan nurani pendengar disebut...',
+        options: [
+          'Etika (Ethos)',
+          'Logika (Logos)',
+          'Emosi (Pathos)',
+          'Estetika'
+        ],
+        answer: 2,
+        explanation: 'Pathos (emosi) menggugah perasaan audiens seperti rasa bangga, sedih, atau kepedulian sosial.'
+      },
+      {
+        q: 'Manakah kalimat di bawah ini yang merupakan kalimat persuasif (ajakan)?',
+        options: [
+          'Upacara bendera hari Senin berlangsung dengan tertib dan khidmat.',
+          'Marilah kita kurangi penggunaan plastik sekali pakai mulai hari ini!',
+          'Banyak siswa membawa botol minum dari rumah masing-masing.',
+          'Kebersihan sekolah merupakan tanggung jawab seluruh warga sekolah.'
+        ],
+        answer: 1,
+        explanation: 'Kata "Marilah" dan tanda seru menandai kalimat ajakan (persuasif) kepada pendengar.'
+      },
+      {
+        q: 'Seorang kepala sekolah membacakan teks pidato resmi saat peringatan Hari Pendidikan Nasional dari awal hingga akhir. Metode berpidato yang digunakan adalah...',
+        options: [
+          'Metode Impromptu',
+          'Metode Memoriter',
+          'Metode Ekstemporan',
+          'Metode Naskah (Manuskrip)'
+        ],
+        answer: 3,
+        explanation: 'Metode naskah digunakan dalam acara resmi dengan cara membacakan teks yang telah disiapkan secara lengkap.'
+      },
+      {
+        q: 'Perhatikan kalimat berikut!\n"Banjir bandang yang melanda permukiman warga terjadi <u>karena</u> hilangnya daerah resapan air." Kata bergaris bawah merupakan kaidah kebahasaan berupa...',
+        options: [
+          'Konjungsi kausalitas (sebab-akibat)',
+          'Kata benda abstrak',
+          'Kalimat tanya retoris',
+          'Antonim kata'
+        ],
+        answer: 0,
+        explanation: 'Kata "karena" adalah konjungsi kausalitas yang menghubungkan peristiwa akibat dan sebabnya.'
+      },
+      {
+        q: 'Kelebihan metode ekstemporan dibandingkan metode memoriter (hafalan) saat berpidato adalah...',
+        options: [
+          'Pembicara tidak perlu menyiapkan topik sama sekali',
+          'Pembicara lebih komunikatif dan tidak panik jika lupa satu kata karena membawa catatan poin',
+          'Pembicara cukup menunduk membaca seluruh lembaran kertas',
+          'Pidato menjadi sangat singkat hanya satu menit'
+        ],
+        answer: 1,
+        explanation: 'Ekstemporan memakai catatan garis besar sehingga kontak mata dengan audiens terjaga dan penyampaian lebih alami.'
+      },
+      {
+        q: 'Berikut ini yang termasuk kelompok kata benda abstrak dalam teks pidato adalah...',
+        options: [
+          'Mikrofon, podium, bendera',
+          'Kedisiplinan, kejujuran, semangat',
+          'Membaca, menulis, menyimak',
+          'Indah, bersih, rapi'
+        ],
+        answer: 1,
+        explanation: 'Kedisiplinan, kejujuran, dan semangat merupakan nomina (kata benda) abstrak yang tidak dapat ditangkap pancaindra secara fisik.'
+      },
+      {
+        q: 'Bagian isi pidato persuasif tersusun atas tiga unsur penting secara berurutan, yaitu...',
+        options: [
+          'Salam pembuka – sapaan – ucapan syukur',
+          'Pernyataan posisi – tahap argumen – penguatan pernyataan posisi',
+          'Simpulan – permohonan maaf – salam penutup',
+          'Judul – daftar isi – biodata penulis'
+        ],
+        answer: 1,
+        explanation: 'Isi pidato persuasif terdiri atas pernyataan posisi (pendapat), tahap argumen (alasan/fakta), dan penguatan pernyataan posisi.'
+      },
+      {
+        q: 'Perhatikan kutipan penutup pidato berikut!\n"Demikian yang dapat saya sampaikan. Apabila terdapat tutur kata yang kurang berkenan di hati hadirin, saya mohon maaf yang sebesar-besarnya."\nUnsur penutup yang tampak pada kutipan tersebut adalah...',
+        options: [
+          'Ucapan syukur kepada Tuhan',
+          'Penyampaian data dan fakta',
+          'Permohonan maaf kepada hadirin',
+          'Salam pembuka'
+        ],
+        answer: 2,
+        explanation: 'Kalimat tersebut secara jelas menyatakan permohonan maaf atas kekhilafan kata sebelum salam penutup.'
+      }
+    ];
+
+    const isianQuestions = [
+      {
+        q: 'Orang yang ahli atau sedang menyampaikan pidato di depan umum disebut...',
+        keywords: ['orator'],
+        sampleAnswer: 'Orator'
+      },
+      {
+        q: 'Metode berpidato secara mendadak tanpa persiapan naskah sebelumnya disebut metode...',
+        keywords: ['impromptu', 'dadakan', 'spontan'],
+        sampleAnswer: 'Impromptu'
+      },
+      {
+        q: 'Pendekatan persuasi yang mengandalkan fakta, data, dan alasan masuk akal disebut...',
+        keywords: ['logos', 'logika'],
+        sampleAnswer: 'Logos (Logika)'
+      },
+      {
+        q: 'Bagian struktur pidato yang memuat simpulan, permohonan maaf, dan salam penutup adalah bagian...',
+        keywords: ['penutup'],
+        sampleAnswer: 'Penutup'
+      },
+      {
+        q: 'Kata "marilah" dan "ayolah" merupakan ciri dari jenis kalimat...',
+        keywords: ['persuasif', 'ajakan'],
+        sampleAnswer: 'Kalimat persuasif (ajakan)'
+      }
+    ];
+
+    function renderPracticeQuestions() {
+      const pgContainer = document.getElementById('pg-questions-container');
+      pgContainer.innerHTML = pgQuestions.map((item, qIdx) => `
+        <div id="pg-card-${qIdx}" class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200 transition">
+          <div class="flex items-start gap-3 mb-4">
+            <span class="w-8 h-8 rounded-xl bg-sky-600 text-white font-display font-bold flex items-center justify-center shrink-0 text-sm">
+              ${qIdx + 1}
+            </span>
+            <p class="font-semibold text-slate-900 text-sm sm:text-base whitespace-pre-line leading-relaxed">${item.q}</p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pl-0 sm:pl-11">
+            ${item.options.map((opt, optIdx) => `
+              <label class="flex items-center gap-3 p-3.5 rounded-xl bg-white border-2 border-slate-200 hover:border-sky-400 cursor-pointer transition">
+                <input type="radio" name="pg-${qIdx}" value="${optIdx}" class="w-5 h-5 accent-sky-600 shrink-0" />
+                <span class="text-xs sm:text-sm font-medium text-slate-800">
+                  <strong class="text-sky-700 mr-1">${String.fromCharCode(65 + optIdx)}.</strong> ${opt}
+                </span>
+              </label>
+            `).join('')}
+          </div>
+          <div id="pg-exp-${qIdx}" class="hidden mt-3 sm:ml-11 p-3 rounded-xl text-xs sm:text-sm font-medium"></div>
+        </div>
+      `).join('');
+
+      const isianContainer = document.getElementById('isian-questions-container');
+      isianContainer.innerHTML = isianQuestions.map((item, idx) => `
+        <div id="isian-card-${idx}" class="p-5 rounded-2xl bg-slate-50 border-2 border-slate-200">
+          <div class="flex items-start gap-3 mb-3">
+            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white font-display font-bold flex items-center justify-center shrink-0 text-sm">
+              ${idx + 1}
+            </span>
+            <p class="font-semibold text-slate-900 text-sm sm:text-base leading-relaxed">${item.q}</p>
+          </div>
+          <div class="sm:pl-11">
+            <input
+              type="text"
+              id="isian-input-${idx}"
+              placeholder="Ketik jawaban singkatmu di sini..."
+              autocomplete="off"
+              class="w-full max-w-md px-4 py-3 rounded-xl border-2 border-slate-300 focus:border-emerald-500 outline-none font-bold text-sm sm:text-base text-slate-800 bg-white"
+            />
+            <div id="isian-exp-${idx}" class="hidden mt-2 text-xs sm:text-sm font-bold"></div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitPracticeQuiz() {
+      let pgCorrect = 0;
+      let unansweredCount = 0;
+
+      // Cek jawaban PG
+      pgQuestions.forEach((item, idx) => {
+        const selected = document.querySelector(`input[name="pg-${idx}"]:checked`);
+        const card = document.getElementById(`pg-card-${idx}`);
+        const expBox = document.getElementById(`pg-exp-${idx}`);
+
+        if (!selected) {
+          unansweredCount++;
+          card.classList.add('border-amber-400');
+          return;
+        }
+
+        const val = parseInt(selected.value);
+        expBox.classList.remove('hidden');
+
+        if (val === item.answer) {
+          pgCorrect++;
+          card.className = 'p-5 rounded-2xl bg-emerald-50/60 border-2 border-emerald-500';
+          expBox.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-xs sm:text-sm font-medium bg-emerald-100 text-emerald-900';
+          expBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> <strong>Benar!</strong> ${item.explanation}`;
+        } else {
+          card.className = 'p-5 rounded-2xl bg-rose-50/60 border-2 border-rose-400';
+          expBox.className = 'mt-3 sm:ml-11 p-3 rounded-xl text-xs sm:text-sm font-medium bg-rose-100 text-rose-900';
+          expBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> <strong>Kurang Tepat.</strong> Kunci: <strong>${String.fromCharCode(65 + item.answer)}</strong>. ${item.explanation}`;
+        }
+      });
+
+      // Cek jawaban Isian
+      let isianCorrect = 0;
+      isianQuestions.forEach((item, idx) => {
+        const inputEl = document.getElementById(`isian-input-${idx}`);
+        const userAns = inputEl.value.trim().toLowerCase();
+        const card = document.getElementById(`isian-card-${idx}`);
+        const expBox = document.getElementById(`isian-exp-${idx}`);
+
+        if (!userAns) unansweredCount++;
+
+        const isMatch = item.keywords.some(kw => userAns.includes(kw));
+        expBox.classList.remove('hidden');
+
+        if (isMatch) {
+          isianCorrect++;
+          card.className = 'p-5 rounded-2xl bg-emerald-50/60 border-2 border-emerald-500';
+          expBox.className = 'mt-2 text-xs sm:text-sm font-bold text-emerald-700';
+          expBox.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Tepat! (${item.sampleAnswer})`;
+        } else {
+          card.className = 'p-5 rounded-2xl bg-rose-50/60 border-2 border-rose-400';
+          expBox.className = 'mt-2 text-xs sm:text-sm font-bold text-rose-700';
+          expBox.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1"></i> Jawaban yang diharapkan: ${item.sampleAnswer}`;
+        }
+      });
+
+      if (unansweredCount > 0) {
+        showToast(`Perhatian: Ada ${unansweredCount} soal yang belum diisi, nilai tetap dihitung.`, 'warning');
+      }
+
+      // Hitung Skor Total: PG (60 poin) + Isian (40 poin) = 100
+      const totalScore = (pgCorrect * 6) + (isianCorrect * 8);
+      let predicate = 'Perlu Bimbingan';
+      let feedback = 'Ayo baca kembali materi struktur & kebahasaan pidato lalu coba lagi!';
+
+      if (totalScore >= 90) {
+        predicate = 'Sangat Baik (Istimewa)';
+        feedback = 'Luar biasa! Kamu sangat menguasai materi Teks Pidato Kelas 9.';
+      } else if (totalScore >= 75) {
+        predicate = 'Baik (Tuntas KKM)';
+        feedback = 'Bagus sekali! Pemahamanmu sudah melampaui kriteria ketuntasan.';
+      } else if (totalScore >= 60) {
+        predicate = 'Cukup';
+        feedback = 'Cukup baik, pelajari kembali pembahasan soal yang masih keliru.';
+      }
+
+      const resultBox = document.getElementById('quiz-result-box');
+      resultBox.classList.remove('hidden');
+      document.getElementById('result-student-info').textContent = `${appState.student.name} (Absen #${appState.student.absen} - ${appState.student.kelas})`;
+      document.getElementById('result-feedback-text').textContent = feedback;
+      document.getElementById('result-pg-detail').textContent = `Pilihan Ganda Benar: ${pgCorrect} / 10 (${pgCorrect * 6} poin)`;
+      document.getElementById('result-isian-detail').textContent = `Isian Benar: ${isianCorrect} / 5 (${isianCorrect * 8} poin)`;
+      document.getElementById('result-total-score').textContent = totalScore;
+      document.getElementById('result-predicate').textContent = predicate;
+
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`Evaluasi selesai! Nilai kamu: ${totalScore}`, 'success');
+    }
+
+    function resetPracticeQuiz() {
+      document.getElementById('quiz-result-box').classList.add('hidden');
+      renderPracticeQuestions();
+      showToast('Lembar soal latihan telah diatur ulang.', 'info');
+    }
+
+    // =========================================================================
+    // 7. REFLEKSI PEMBELAJARAN
+    // =========================================================================
+    function selectMood(moodText) {
+      appState.selectedMood = moodText;
+      document.querySelectorAll('.mood-btn').forEach(btn => {
+        if (moodText.includes(btn.innerText.trim().split('\n')[1])) {
+          btn.classList.add('border-sky-600', 'bg-sky-50', 'ring-4', 'ring-sky-500/20');
+        } else {
+          btn.classList.remove('border-sky-600', 'bg-sky-50', 'ring-4', 'ring-sky-500/20');
+        }
+      });
+    }
+
+    document.getElementById('reflection-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const learned = document.getElementById('refl-learned').value.trim();
+      const action = document.getElementById('refl-action').value.trim();
+
+      if (!learned || !action) {
+        showToast('Mohon lengkapi kedua kolom jawaban refleksi terlebih dahulu!', 'warning');
+        return;
+      }
+
+      const checkedBoxes = Array.from(document.querySelectorAll('input[name="mastered"]:checked')).map(cb => cb.value);
+      const masteredText = checkedBoxes.length > 0 ? checkedBoxes.join(', ') : 'Seluruh konsep dasar Teks Pidato';
+
+      document.getElementById('cert-name').textContent = appState.student.name;
+      document.getElementById('cert-absen').textContent = `#${appState.student.absen} / Kelas ${appState.student.kelas}`;
+      document.getElementById('cert-mood').textContent = appState.selectedMood;
+      document.getElementById('cert-mastered').textContent = masteredText;
+      document.getElementById('cert-learned').textContent = `"${learned}"`;
+      document.getElementById('cert-action').textContent = `"${action}"`;
+
+      const now = new Date();
+      document.getElementById('cert-date').textContent = 'Dicatat pada: ' + now.toLocaleDateString('id-ID', {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+      });
+
+      const certBox = document.getElementById('printable-certificate');
+      certBox.classList.remove('hidden');
+      certBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast('Refleksi pembelajaran berhasil disimpan!', 'success');
+    });
+  </script>
+</body>
+</html>
